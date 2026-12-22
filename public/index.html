@@ -14,14 +14,14 @@ display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     :root {
-      --bg: #060a12;
-      --bg2: #0b1120;
-      --bg3: #0f1729;
-      --card: #111827;
-      --border: rgba(99, 120, 255, 0.15);
-      --accent: #6378ff;
-      --accent2: #a78bfa;
-      --accent-glow: rgba(99, 120, 255, 0.25);
+      --bg: #0a0d12;
+      --bg2: #10151c;
+      --bg3: #171d26;
+      --card: #151b24;
+      --border: rgba(174, 188, 220, 0.14);
+      --accent: #91a0ef;
+      --accent2: #b7a9df;
+      --accent-glow: rgba(145, 160, 239, 0.12);
       --text: #e8ecf4;
       --muted: #8892a4;
       --mono: 'JetBrains Mono', monospace;
@@ -49,17 +49,6 @@ display=swap" rel="stylesheet">
       font-size: 16px;
       line-height: 1.7;
       overflow-x: hidden;
-    }
-
-    /* ── NOISE OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.4;
     }
 
     /* ── SCROLLBAR ── */
@@ -119,7 +108,7 @@ display=swap" rel="stylesheet">
       font-weight: 500;
       letter-spacing: 0.5px;
       transition: color 0.3s;
-      font-family: var(--mono);
+      font-family: var(--body);
     }
 
     .nav-links a:hover {
@@ -129,9 +118,9 @@ display=swap" rel="stylesheet">
     .nav-cta {
       padding: 0.5rem 1.3rem;
       background: transparent;
-      border: 1px solid var(--accent);
+      border: 1px solid var(--border);
       color: var(--accent);
-      border-radius: 6px;
+      border-radius: 999px;
       font-size: 0.85rem;
       font-family: var(--mono);
       cursor: pointer;
@@ -140,8 +129,9 @@ display=swap" rel="stylesheet">
     }
 
     .nav-cta:hover {
-      background: var(--accent);
-      color: #fff;
+      background: rgba(145, 160, 239, 0.12);
+      border-color: rgba(145, 160, 239, 0.35);
+      color: var(--text);
     }
 
     .hamburger {
@@ -165,65 +155,40 @@ display=swap" rel="stylesheet">
 
     /* ── HERO ── */
     #hero {
-      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       align-items: center;
-      padding: 8rem 5% 4rem;
+      padding: 8rem 5% 5rem;
       position: relative;
-      overflow: hidden;
+      scroll-margin-top: 5rem;
     }
 
-    .hero-grid-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(99, 120, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(99, 120, 255, 0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
-    }
-
-    .hero-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      pointer-events: none;
-    }
-
-    .hero-orb-1 {
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(99, 120, 255, 0.18) 0%, transparent 70%);
-      top: -100px;
-      right: -100px;
-    }
-
-    .hero-orb-2 {
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(167, 139, 250, 0.12) 0%, transparent 70%);
-      bottom: 0;
-      left: -100px;
+    .hero-layout {
+      width: min(100%, 1200px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.82fr);
+      align-items: center;
+      gap: clamp(3rem, 7vw, 7rem);
     }
 
     .hero-content {
       position: relative;
       z-index: 1;
-      max-width: 750px;
+      max-width: 650px;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.4rem 1rem;
+      padding: 0.4rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 100px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--accent2);
-      background: rgba(99, 120, 255, 0.06);
-      margin-bottom: 1.5rem;
+      font-size: 0.8rem;
+      color: #c6cce0;
+      background: rgba(255, 255, 255, 0.025);
+      margin-bottom: 1.75rem;
       animation: fadeUp 0.6s ease both;
     }
 
@@ -232,31 +197,17 @@ display=swap" rel="stylesheet">
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-
-      0%,
-      100% {
-        opacity: 1
-      }
-
-      50% {
-        opacity: 0.4
-      }
+      background: #91c9a7;
     }
 
     h1 {
       font-family: var(--head);
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -2px;
+      font-size: clamp(3.2rem, 6.5vw, 5.25rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.065em;
       animation: fadeUp 0.6s 0.1s ease both;
-      margin-bottom: 0.3rem;
+      margin-bottom: 1.1rem;
     }
 
     h1 .accent {
@@ -268,19 +219,18 @@ display=swap" rel="stylesheet">
     }
 
     .hero-subtitle {
-      font-family: var(--mono);
       font-size: 1rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
+      color: #b9c0cd;
+      margin-bottom: 1.4rem;
       animation: fadeUp 0.6s 0.2s ease both;
     }
 
     .hero-desc {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--muted);
-      max-width: 560px;
-      line-height: 1.8;
-      margin-bottom: 2.5rem;
+      max-width: 540px;
+      line-height: 1.75;
+      margin-bottom: 2rem;
       animation: fadeUp 0.6s 0.3s ease both;
     }
 
@@ -292,11 +242,11 @@ display=swap" rel="stylesheet">
     }
 
     .btn-primary {
-      padding: 0.85rem 2rem;
-      background: var(--accent);
-      color: #fff;
+      padding: 0.8rem 1.35rem;
+      background: #a9b5f7;
+      color: #111522;
       border: none;
-      border-radius: 8px;
+      border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
@@ -305,20 +255,20 @@ display=swap" rel="stylesheet">
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      box-shadow: 0 0 30px rgba(99, 120, 255, 0.3);
+      box-shadow: none;
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 40px rgba(99, 120, 255, 0.5);
+      box-shadow: 0 8px 24px rgba(145, 160, 239, 0.16);
     }
 
     .btn-outline {
-      padding: 0.85rem 2rem;
+      padding: 0.8rem 1.35rem;
       background: transparent;
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 500;
       cursor: pointer;
@@ -338,15 +288,15 @@ display=swap" rel="stylesheet">
     .hero-socials {
       display: flex;
       gap: 1rem;
-      margin-top: 2.5rem;
+      margin-top: 2rem;
       animation: fadeUp 0.6s 0.5s ease both;
     }
 
     .hero-socials a {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -362,32 +312,24 @@ display=swap" rel="stylesheet">
       background: var(--accent-glow);
     }
 
-    .hero-stats {
-      position: absolute;
-      right: 5%;
-      bottom: 20%;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      animation: fadeUp 0.8s 0.6s ease both;
+    .hero-photo-wrap {
+      width: min(100%, 420px);
+      aspect-ratio: 4 / 5;
+      justify-self: end;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--bg3);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      animation: fadeIn 0.8s 0.15s ease both;
     }
 
-    .stat-item {
-      text-align: right;
-    }
-
-    .stat-num {
-      font-family: var(--head);
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--accent);
+    .hero-photo {
       display: block;
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-family: var(--mono);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
     }
 
     .scroll-hint {
@@ -401,14 +343,14 @@ display=swap" rel="stylesheet">
       gap: 0.5rem;
       color: var(--muted);
       font-size: 0.75rem;
-      font-family: var(--mono);
+      font-family: var(--body);
       animation: fadeIn 1s 1s ease both;
     }
 
     .scroll-line {
       width: 1px;
-      height: 50px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
+      height: 38px;
+      background: linear-gradient(to bottom, rgba(145, 160, 239, 0.6), transparent);
       animation: scrollDown 1.5s ease infinite;
     }
 
@@ -436,15 +378,15 @@ display=swap" rel="stylesheet">
 
     /* ── SECTIONS ── */
     section {
-      padding: 6rem 5%;
+      padding: clamp(4.5rem, 8vw, 7rem) 5%;
       position: relative;
     }
 
     .section-label {
-      font-family: var(--mono);
+      font-family: var(--body);
       font-size: 0.78rem;
-      color: var(--accent);
-      letter-spacing: 3px;
+      color: #aeb8ef;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       margin-bottom: 0.75rem;
       display: block;
@@ -454,7 +396,7 @@ display=swap" rel="stylesheet">
       font-family: var(--head);
       font-size: clamp(1.8rem, 3.5vw, 2.8rem);
       font-weight: 700;
-      letter-spacing: -1px;
+      letter-spacing: -0.04em;
       margin-bottom: 1rem;
       line-height: 1.2;
     }
@@ -469,7 +411,7 @@ display=swap" rel="stylesheet">
     .divider {
       width: 40px;
       height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      background: var(--accent);
       border-radius: 2px;
       margin-bottom: 1.5rem;
     }
@@ -480,108 +422,8 @@ display=swap" rel="stylesheet">
     }
 
     .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .about-img-wrap {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-
-    /* .about-avatar{
-    width:220px;
-    height:220px;
-    border-radius:50%;
-    overflow:hidden;
-    border:4px solid var(--primary);
-    box-shadow:0 20px 40px rgba(99,120,255,.3);
-  }
-
-  .about-avatar img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block; */
-  
-  /* } */
-  /* .about-avatar{
-    width:320px;
-    height:320px;
-    margin:auto;
-
-    border-radius:50%;
-    overflow:hidden;
-
-    border:5px solid var(--primary);
-    box-shadow:0 30px 60px rgba(99,120,255,.35);
-}
-
-.about-avatar img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-} */
-  /* .about-img-wrap{
-    position:relative;
-    height:420px;
-    border-radius:20px;
-    overflow:hidden;
-    background:#1b2145;
-}
-
-.about-photo{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center top;
-    display:block;
-} */
-.about-img-wrap{
-    width:520px;
-    height:520px;
-    overflow:hidden;
-    border-radius:20px;
-    margin-left:150px;
-}
-
-.about-photo{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center;
-}
-
-
-
-    .about-avatar::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(99, 120, 255, 0.15), transparent);
-    }
-
-    .about-corner {
-      position: absolute;
-      width: 50px;
-      height: 50px;
-      border-color: var(--accent);
-      border-style: solid;
-    }
-
-    .about-corner.tl {
-      top: -10px;
-      left: -10px;
-      border-width: 2px 0 0 2px;
-    }
-
-    .about-corner.br {
-      bottom: -10px;
-      right: -10px;
-      border-width: 0 2px 2px 0;
+      width: min(100%, 900px);
+      margin: 0 auto;
     }
 
     .about-text p {
@@ -1263,21 +1105,31 @@ grid-template-columns:1fr;
     /* ── MOBILE ── */
     @media(max-width:900px) {
 
-      .about-grid,
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      #hero {
+        min-height: auto;
+        padding-top: 7rem;
+      }
+
+      .hero-photo-wrap {
+        justify-self: start;
+        width: min(78vw, 360px);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
       .contact-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero-stats {
-        position: static;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 1.5rem;
-        margin-top: 2rem;
-      }
-
-      .stat-item {
-        text-align: left;
+      .scroll-hint {
+        display: none;
       }
 
       nav {
@@ -1312,14 +1164,8 @@ grid-template-columns:1fr;
         grid-template-columns: 1fr;
       }
 
-      .about-avatar {
-        width: 200px;
-        height: 200px;
-        font-size: 4rem;
-      }
-
       h1 {
-        letter-spacing: -1px;
+        letter-spacing: -0.05em;
       }
     }
   </style>
@@ -1345,52 +1191,32 @@ grid-template-columns:1fr;
 
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-grid-bg"></div>
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
-    <div class="hero-content">
-      <div class="hero-badge">Open to Data Science & Machine Learning Internship Opportunities</div>
-      <h1>Prajwal<br><span class="accent">Subedi</span></h1>
-      <p class="hero-subtitle">// Computer Engineering Student • Data Science & Machine Learning Enthusiast</p>
-      <p class="hero-desc">
-        I'm a Computer Engineering student from Nepal passionate about building machine learning applications and
-        solving real-world problems with data.
-
-        Over the past year, I've developed projects in customer churn prediction, recommendation systems, retail
-        analytics, and data visualization while continuously documenting my learning through technical writing and
-        educational content.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary"><i class="fas fa-rocket"></i>View Projects</a>
-        <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Download Resume</a>
+    <div class="hero-layout">
+      <div class="hero-content">
+        <div class="hero-badge">Open to Data Science &amp; Machine Learning Internships</div>
+        <h1>Prajwal<br><span class="accent">Subedi</span></h1>
+        <p class="hero-subtitle">Computer Engineering student · Data Science &amp; Machine Learning</p>
+        <p class="hero-desc">
+          I'm a Computer Engineering student from Nepal with a strong interest in data science and machine learning. I
+          enjoy building practical applications and using data to solve real-world problems.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary"><i class="fas fa-arrow-right"></i>Explore Projects</a>
+          <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i>Get in Touch</a>
+        </div>
+        <div class="hero-socials">
+          <a href="/cdn-cgi/l/email-protection#6e1e1c0f04190f022e0b030f0702400d0103" title="Email"><i
+              class="fas fa-envelope"></i></a>
+          <a href="https://www.linkedin.com/in/prajwal-subedi-0991a3341/" target="_blank" title="LinkedIn"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/prajwal0756" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.kaggle.com/prajwalsubedi" target="_blank" title="kaggle"><i class="fab fa-kaggle"></i></a>
+          <!-- <a href="https://youtube.com/@prajwalsubedi" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a> -->
+          <!-- <a href="https://curioverse13.wordpress.com" target="_blank" title="Blog"><i class="fas fa-pen-nib"></i></a> -->
+        </div>
       </div>
-      <div class="hero-socials">
-        <a href="/cdn-cgi/l/email-protection#6e1e1c0f04190f022e0b030f0702400d0103" title="Email"><i
-            class="fas fa-envelope"></i></a>
-        <a href="https://www.linkedin.com/in/prajwal-subedi-0991a3341/" target="_blank" title="LinkedIn"><i
-            class="fab fa-linkedin-in"></i></a>
-        <a href="https://github.com/prajwal0756" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.kaggle.com/prajwalsubedi" target="_blank" title="kaggle"><i class="fab fa-kaggle"></i></a>
-        <!-- <a href="https://youtube.com/@prajwalsubedi" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a> -->
-        <!-- <a href="https://curioverse13.wordpress.com" target="_blank" title="Blog"><i class="fas fa-pen-nib"></i></a> -->
-      </div>
-    </div>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <span class="stat-num">6+</span>
-        <span class="stat-label">Projects Built</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">2+</span>
-        <span class="stat-label">Years Learning</span>
-      </div>
-      <!-- <div class="stat-item">
-      <span class="stat-num">∞</span>
-      <span class="stat-label">Curiosity</span>
-    </div> -->
-      <div class="stat-item">
-        <span class="stat-num">15+</span>
-        <span class="stat-label">Technologies Used</span>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="me.jpg" alt="Portrait of Prajwal Subedi" fetchpriority="high">
       </div>
     </div>
     <div class="scroll-hint">
@@ -1402,15 +1228,6 @@ grid-template-columns:1fr;
   <!-- ABOUT -->
   <section id="about">
     <div class="about-grid">
-      <div class="about-img-wrap reveal">
-    <div class="about-corner tl"></div>
-
-    <img class="about-photo"
-         src="me.jpg"
-         alt="Prajwal Subedi">
-
-    <div class="about-corner br"></div>
-</div>
       <div class="about-text reveal">
         <span class="section-label">Who I Am</span>
         <div class="divider"></div>
