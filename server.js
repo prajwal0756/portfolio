@@ -1,5 +1,5 @@
 // ============================================================
-//  server.js — Prajwal Subedi Portfolio
+//  server.js: Prajwal Subedi Portfolio
 //  Node.js + Express static server + small JSON API
 //  Run: node server.js  |  Dev: npm run dev
 // ============================================================
@@ -158,7 +158,7 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
           <table style="width:100%;border-collapse:collapse;font-size:15px">
             <tr><td style="padding:8px 0;color:#46506b;width:96px">From</td><td style="padding:8px 0"><strong>${escapeHtml(name)}</strong></td></tr>
             <tr><td style="padding:8px 0;color:#46506b">Email</td><td style="padding:8px 0"><a href="mailto:${escapeHtml(email)}" style="color:#2148c0">${escapeHtml(email)}</a></td></tr>
-            <tr><td style="padding:8px 0;color:#46506b">Subject</td><td style="padding:8px 0">${escapeHtml(subject || '—')}</td></tr>
+            <tr><td style="padding:8px 0;color:#46506b">Subject</td><td style="padding:8px 0">${escapeHtml(subject || '(no subject)')}</td></tr>
           </table>
           <hr style="border:none;border-top:1px solid #e3dfd4;margin:18px 0"/>
           <h3 style="margin:0 0 10px;color:#0b1f4d;font-size:15px">Message</h3>

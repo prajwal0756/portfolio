@@ -1,5 +1,5 @@
 /* ============================================================
-   Prajwal Subedi — Portfolio interactions
+   Prajwal Subedi portfolio interactions
    Content lives in /js/config/portfolioData.js
    ============================================================ */
 (() => {
@@ -30,17 +30,17 @@
   };
 
   const ART = [
-    // 0 — charts & trend (Telco churn)
+    // 0: charts & trend (Telco churn)
     '<path d="M52 34V160H314"/><rect x="84" y="112" width="32" height="48" rx="6"/><rect x="140" y="90" width="32" height="70" rx="6"/><rect x="196" y="100" width="32" height="60" rx="6"/><rect x="252" y="62" width="32" height="98" rx="6"/><path d="M82 88c52-4 104-28 168-48" stroke-dasharray="2 12"/><path d="M282 34l18 4-8 16"/>',
-    // 1 — pipeline & database (Retail analytics)
+    // 1: pipeline & database (Retail analytics)
     '<circle cx="62" cy="100" r="24"/><circle cx="62" cy="100" r="7" class="fill"/><path d="M100 100h40M128 88l12 12-12 12"/><rect x="148" y="68" width="66" height="64" rx="14"/><path d="M166 90h30M166 106h20M166 120h26"/><path d="M228 100h34M250 88l12 12-12 12"/><ellipse cx="304" cy="76" rx="28" ry="11"/><path d="M276 76v50c0 6 12 11 28 11s28-5 28-11V76"/><path d="M276 102c0 6 12 11 28 11s28-5 28-11"/>',
-    // 2 — house & location (House price)
+    // 2: house & location (House price)
     '<path d="M74 108l92-64 92 64"/><path d="M98 96v66h136V96"/><path d="M156 162v-38h30v38"/><path d="M84 46c0-13 10-23 23-23s23 10 23 23c0 16-23 36-23 36S84 62 84 46z"/><circle cx="107" cy="46" r="7"/><path d="M258 62l26-20M270 40h16v16"/>',
-    // 3 — document & intelligence (DocuMind)
+    // 3: document & intelligence (DocuMind)
     '<path d="M110 30h102l42 42v98H110z"/><path d="M212 30v42h42"/><path d="M136 100h90M136 122h70M136 144h52"/><path class="fill" d="M284 42l6 16 16 6-16 6-6 16-6-16-16-6 16-6 6-16z"/><path d="M62 66l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10z"/>',
-    // 4 — film & play (Movie recommender)
+    // 4: film & play (Movie recommender)
     '<rect x="52" y="54" width="216" height="108" rx="16"/><path d="M96 54v108M224 54v108M52 88h44M52 128h44M224 88h44M224 128h44"/><path class="fill" d="M144 82l46 26-46 26z"/><path d="M296 46l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10z"/>',
-    // 5 — mountains & route (Ghumantey)
+    // 5: mountains & route (Ghumantey)
     '<path d="M28 164l86-108 82 108"/><path d="M140 164l72-84 72 84"/><path d="M84 100l30 16 24-22"/><path d="M52 180c32-4 44-26 70-28s34-16 62-20" stroke-dasharray="3 12"/><path d="M222 34c11 0 20 9 20 20 0 15-20 32-20 32s-20-17-20-32c0-11 9-20 20-20z"/><circle cx="222" cy="54" r="6"/><circle cx="300" cy="52" r="16"/>'
   ];
   const artBlock = (index, extra = '') => {
@@ -63,29 +63,21 @@
   const projectList = $('#projectList');
   const projects = Array.isArray(D.projects) ? D.projects : [];
   if (projectList && projects.length) {
-    const hasFeatured = projects.some(p => p.featured);
     projectList.innerHTML = projects.map((p, i) => {
-      const featured = hasFeatured ? Boolean(p.featured) : i < 2;
       const stack = splitList(p.stack);
-      const metrics = featured && Array.isArray(p.metrics) && p.metrics.length
-        ? `<dl class="metrics">${p.metrics.map(([value, label]) =>
-            `<div><dt>${esc(value)}</dt><dd>${esc(label)}</dd></div>`).join('')}</dl>`
-        : '';
       const actions = [
         `<a class="btn solid" href="/project.html?id=${i + 1}">View case study ${arrow('→')}</a>`,
         external(p.demo, 'Live demo'),
         external(p.github, 'GitHub', 'btn ghost')
       ].filter(Boolean).join('');
       return `
-      <article class="project${featured ? ' featured' : ''}">
+      <article class="project">
         ${artBlock(p.art)}
         <div class="body">
           <p class="cat">${esc(p.category)}</p>
           <h3>${esc(p.title)}</h3>
           ${p.subtitle ? `<p class="subtitle">${esc(p.subtitle)}</p>` : ''}
           <p class="desc">${esc(p.description)}</p>
-          ${p.highlight ? `<p class="highlight">${esc(p.highlight)}</p>` : ''}
-          ${metrics}
           ${stack.length ? `<ul class="tags">${stack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
           <p class="row">${actions}</p>
         </div>
@@ -93,41 +85,27 @@
     }).join('');
   }
 
-  /* ---------- Research & currently exploring ---------- */
-  const research = (Array.isArray(D.research) ? D.research : []).filter(Boolean);
-  const researchList = $('#researchList');
-  if (researchList) {
-    if (research.length) {
-      researchList.innerHTML = research.map((raw, i) => {
-        const r = Array.isArray(raw) ? { title: raw[0], text: raw[1], status: raw[2] } : raw;
-        const link = isUrl(r.link)
-          ? `<a class="text-link" href="${esc(r.link)}"${/^https?:/i.test(r.link) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(r.linkText || 'Read more')} ${arrow(/^https?:/i.test(r.link) ? '↗' : '→')}</a>`
-          : '';
-        return `
-        <article class="research-card">
-          <div class="research-top">
-            <span class="pill">${esc(r.status || 'In progress')}</span>
-            <span class="research-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-          </div>
-          <h3>${esc(r.title)}</h3>
-          <p>${esc(r.text)}</p>
-          ${link}
-        </article>`;
-      }).join('');
-    } else {
-      researchList.remove();
-      $('.explore-title')?.remove();
-    }
-  }
-  const exploringList = $('#exploring');
-  if (exploringList) {
-    const exploring = splitList(D.exploring);
-    if (exploring.length) {
-      exploringList.innerHTML = exploring.map(item => `<li>${esc(item)}</li>`).join('');
-    } else {
-      exploringList.remove();
-      $('.explore-title')?.remove();
-    }
+  /* ---------- Currently exploring ---------- */
+  const exploringItems = (Array.isArray(D.exploring) ? D.exploring : []).filter(Boolean);
+  const exploringRoot = $('#exploringList');
+  if (exploringRoot && exploringItems.length) {
+    exploringRoot.innerHTML = exploringItems.map((item, i) => {
+      const isExternal = typeof item.link === 'string' && /^https?:\/\//i.test(item.link);
+      const isLink = isExternal || (typeof item.link === 'string' && item.link.startsWith('/'));
+      const link = isLink
+        ? `<a class="text-link" href="${esc(item.link)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(item.linkText || 'Learn more')} ${arrow(isExternal ? '↗' : '→')}</a>`
+        : '';
+      return `
+      <article class="explore-card">
+        <div class="explore-top">
+          <span class="pill">${esc(item.status || 'In progress')}</span>
+          <span class="explore-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+        </div>
+        <h3>${esc(item.title)}</h3>
+        <p>${esc(item.text)}</p>
+        ${link}
+      </article>`;
+    }).join('');
   }
 
   /* ---------- Writing ---------- */
@@ -380,9 +358,9 @@
         <a href="/project.html?id=${i + 1}">${esc(item.title)} ${arrow('→')}</a>`).join('');
       caseRoot.innerHTML = `
         <div class="notfound">
-          <p class="note">404 — not found</p>
+          <p class="note">404: not found</p>
           <h1>That project couldn’t be found.</h1>
-          <p>The case study you’re looking for doesn’t exist — but there are ${projects.length} projects waiting on the home page.</p>
+          <p>The case study you’re looking for doesn’t exist, but there are ${projects.length} projects waiting on the home page.</p>
           <p class="row">
             <a class="btn solid" href="/#projects">Back to projects</a>
             <a class="btn" href="/">Go home</a>
@@ -393,7 +371,7 @@
       const title = project.title || 'Project';
       const pageUrl = `${SITE}/project.html?id=${index + 1}`;
       const description = String(project.description || project.subtitle || `Case study: ${title}`).slice(0, 158);
-      const pageTitle = `${title} — Case study | Prajwal Subedi`;
+      const pageTitle = `${title}: Case study | Prajwal Subedi`;
 
       document.title = pageTitle;
       setMeta('meta-desc', 'content', description);
@@ -414,7 +392,7 @@
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
         name: title,
-        headline: `${title} — case study`,
+        headline: `${title}: case study`,
         description,
         url: pageUrl,
         inLanguage: 'en',
@@ -511,7 +489,7 @@
           <h2 id="links-title">Repository &amp; links</h2>
           <p>${hasDemo
             ? 'Try it live, read the code or go deeper into the write-up.'
-            : 'The full code lives on GitHub — happy to talk through any part of the project.'}</p>
+            : 'The full code lives on GitHub. Happy to talk through any part of the project.'}</p>
           <p class="row">${linkButtons}</p>
         </section>`;
 

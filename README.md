@@ -1,4 +1,4 @@
-# Prajwal Subedi — Portfolio
+# Prajwal Subedi Portfolio
 
 Personal portfolio and project case-study site for **Prajwal Subedi**, a final-year Computer Engineering student at IOE Purwanchal Campus, Dharan, Nepal. Live at [prajwalsubedi07.com.np](https://prajwalsubedi07.com.np/).
 
@@ -7,7 +7,7 @@ The site is a lightweight static front-end (HTML, CSS, vanilla JS) served by a s
 ## Highlights
 
 - Six project case studies with problem, methodology, results and figures
-- Research & experiments section, single Medium article, Journey timeline and Inflectaa section
+- Currently exploring section (Ghumantey, deep learning, final-year major project, Inflectaa content creation), single Medium article, Journey timeline and Inflectaa section
 - Content lives in one file: `public/js/config/portfolioData.js`
 - Accessible markup: skip link, landmarks, labelled sections, 44px touch targets, reduced-motion support
 - SEO ready: canonical URLs, Open Graph + Twitter cards, JSON-LD (Person, WebSite, per-project CreativeWork), sitemap and 404 page
@@ -57,20 +57,19 @@ Without a `.env` file the site and read-only API still work; only `POST /api/con
 | `EMAIL_USER` | Recommended | Destination inbox for contact messages. |
 | `MAIL_FROM` | Recommended | Sender on a domain verified in Resend. |
 
-Never commit `.env` — it is git-ignored.
+Never commit `.env`; it is git-ignored.
 
 ## Editing content
 
 Open `public/js/config/portfolioData.js`. It exports one plain object:
 
-- `profile` — name, email, location, degree, college, year, status, resume path
-- `social` — GitHub, LinkedIn, Medium, Substack, Instagram, YouTube URLs
-- `skills` — four skill groups (`icon`: `chart | spark | code | pen`)
-- `projects` — ordered list; the first two use `featured: true` for large cards. Each project has `title`, `subtitle`, `category`, `description`, `highlight`, `stack`, `art` (0–5), `github`, `demo` (or `null`), optional `article`, `metrics` (`[value, label]`), `figures` (`{ after, src, alt, caption }`) and `study` (sections keyed by heading; blank lines separate paragraphs, lines starting with `- ` become bullets)
-- `research` — `{ title, status, text, link?, linkText? }` cards
-- `exploring` — list of topics shown as tags
-- `articles` — `{ category, title, description, date, readingTime, platform, url }`
-- `journey` — `{ date, title, text }` timeline steps
+- `profile`: name, email, location, degree, college, year, status, resume path
+- `social`: GitHub, LinkedIn, Medium, Substack, Instagram, YouTube URLs
+- `skills`: four skill groups (`icon`: `chart | spark | code | pen`)
+- `projects`: ordered list shown as uniform cards. Each project has `title`, `subtitle`, `category`, `description`, `stack`, `art` (0 to 5), `github`, `demo` (or `null`), optional `article`, `metrics` (`[value, label]`, shown on the case-study page), `figures` (`{ after, src, alt, caption }`) and `study` (sections keyed by heading; blank lines separate paragraphs, lines starting with `- ` become bullets)
+- `exploring`: `{ title, status, text, link?, linkText? }` cards under "Currently exploring"
+- `articles`: `{ category, title, description, date, readingTime, platform, url }`
+- `journey`: `{ date, title, text }` timeline steps
 
 Only facts and measured results belong in `study` text; figures in `public/img/cases/` were generated from the actual notebooks and datasets.
 
@@ -82,7 +81,7 @@ Only facts and measured results belong in `study` text; figures in `public/img/c
 | `GET` | `/api/portfolio` | All portfolio content |
 | `GET` | `/api/portfolio/projects?category=ml` | Projects, optionally filtered by category substring |
 | `GET` | `/api/portfolio/skills` | Skill groups |
-| `POST` | `/api/contact` | Contact form — JSON `{ name, email, subject?, message, website? }` |
+| `POST` | `/api/contact` | Contact form: JSON `{ name, email, subject?, message, website? }` |
 
 `POST /api/contact` is limited to 5 submissions per 15 minutes per IP. Unknown `/api/*` routes return a JSON 404; unknown pages return `public/404.html` with status 404.
 
