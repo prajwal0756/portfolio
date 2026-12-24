@@ -1,117 +1,95 @@
-# 🚀 Prajwal Subedi — Portfolio
+# Prajwal Subedi — Portfolio
 
-A professional portfolio website with a dark tech theme, built with HTML/CSS/JS (frontend) and Node.js/Express (backend).
+Personal portfolio and project case-study site for **Prajwal Subedi**, a final-year Computer Engineering student at IOE Purwanchal Campus, Dharan, Nepal. Live at [prajwalsubedi07.com.np](https://prajwalsubedi07.com.np/).
 
----
+The site is a lightweight static front-end (HTML, CSS, vanilla JS) served by a small Node.js/Express server that also exposes a read-only JSON API and a rate-limited contact form powered by [Resend](https://resend.com/).
 
-## 📁 File Structure
+## Highlights
+
+- Six project case studies with problem, methodology, results and figures
+- Research & experiments section, single Medium article, Journey timeline and Inflectaa section
+- Content lives in one file: `public/js/config/portfolioData.js`
+- Accessible markup: skip link, landmarks, labelled sections, 44px touch targets, reduced-motion support
+- SEO ready: canonical URLs, Open Graph + Twitter cards, JSON-LD (Person, WebSite, per-project CreativeWork), sitemap and 404 page
+- Hardened Express server: CSP and security headers, JSON body limit, contact-form validation + rate limiting, JSON 404s for unknown API routes, real 404 page for unknown paths
+
+## Project structure
 
 ```
-portfolio/
-├── public/
-│   └── index.html       ← Frontend (copy here)
-├── server.js            ← Backend API server
+.
+├── server.js                     # Express server + JSON API + contact form
 ├── package.json
-├── .env.example
-└── .env                 ← Create this (copy .env.example)
+├── .env.example                  # Environment variable template
+├── public/
+│   ├── index.html                # Home (single page)
+│   ├── project.html              # Case-study shell, filled by main.js?id=N
+│   ├── 404.html                  # Not-found page
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   ├── Prajwal_Subedi_CV.pdf     # Downloadable CV
+│   ├── css/style.css
+│   ├── js/
+│   │   ├── config/portfolioData.js   # ALL site content lives here
+│   │   └── main.js                   # Rendering, navigation, form, case studies
+│   └── img/                      # Portrait, OG cover, favicons, case-study figures
+└── README.md
 ```
 
----
+## Run locally
 
-## ⚡ Quick Start
+Requires Node.js 18 or newer.
 
-### 1. Install dependencies
 ```bash
 npm install
+cp .env.example .env     # fill in RESEND_API_KEY and MAIL_FROM
+npm start                # http://localhost:3000
+# or: npm run dev (nodemon)
 ```
 
-### 2. Set up environment variables
-```bash
-cp .env.example .env
-# Open .env and fill in your Gmail credentials
-```
+Without a `.env` file the site and read-only API still work; only `POST /api/contact` is disabled (it returns `503` with a "please email me directly" message).
 
-### 3. Place frontend in public folder
-```bash
-mkdir public
-# Copy index.html into the public/ folder
-```
+### Environment variables
 
-### 4. Run the server
-```bash
-# Development (with auto-reload)
-npm run dev
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `PORT` | No (default `3000`) | Server port. Render sets this automatically. |
+| `RESEND_API_KEY` | For contact form | API key from Resend. |
+| `EMAIL_USER` | Recommended | Destination inbox for contact messages. |
+| `MAIL_FROM` | Recommended | Sender on a domain verified in Resend. |
 
-# Production
-npm start
-```
+Never commit `.env` — it is git-ignored.
 
-Visit: **http://localhost:3000**
+## Editing content
 
----
+Open `public/js/config/portfolioData.js`. It exports one plain object:
 
-## 📡 API Endpoints
+- `profile` — name, email, location, degree, college, year, status, resume path
+- `social` — GitHub, LinkedIn, Medium, Substack, Instagram, YouTube URLs
+- `skills` — four skill groups (`icon`: `chart | spark | code | pen`)
+- `projects` — ordered list; the first two use `featured: true` for large cards. Each project has `title`, `subtitle`, `category`, `description`, `highlight`, `stack`, `art` (0–5), `github`, `demo` (or `null`), optional `article`, `metrics` (`[value, label]`), `figures` (`{ after, src, alt, caption }`) and `study` (sections keyed by heading; blank lines separate paragraphs, lines starting with `- ` become bullets)
+- `research` — `{ title, status, text, link?, linkText? }` cards
+- `exploring` — list of topics shown as tags
+- `articles` — `{ category, title, description, date, readingTime, platform, url }`
+- `journey` — `{ date, title, text }` timeline steps
+
+Only facts and measured results belong in `study` text; figures in `public/img/cases/` were generated from the actual notebooks and datasets.
+
+## API
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/portfolio` | All portfolio data |
-| GET | `/api/portfolio/projects` | Projects list |
-| GET | `/api/portfolio/skills` | Skills list |
-| POST | `/api/contact` | Send contact message |
-| GET | `/api/health` | Health check |
+| --- | --- | --- |
+| `GET` | `/api/health` | Service status and uptime |
+| `GET` | `/api/portfolio` | All portfolio content |
+| `GET` | `/api/portfolio/projects?category=ml` | Projects, optionally filtered by category substring |
+| `GET` | `/api/portfolio/skills` | Skill groups |
+| `POST` | `/api/contact` | Contact form — JSON `{ name, email, subject?, message, website? }` |
 
-### Contact Form POST body:
-```json
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "subject": "Collaboration",
-  "message": "Hi Prajwal..."
-}
-```
+`POST /api/contact` is limited to 5 submissions per 15 minutes per IP. Unknown `/api/*` routes return a JSON 404; unknown pages return `public/404.html` with status 404.
 
----
+## Deploying (Render)
 
-## 📧 Email Setup (Gmail)
+The production service auto-deploys from the `main` branch of [`prajwal0756/portfolio`](https://github.com/prajwal0756/portfolio). A push to `main` is all that is needed. If auto-deploy does not trigger, use **Manual Deploy** in the Render dashboard.
 
-1. Enable 2-Step Verification on your Google Account
-2. Go to **Google Account → Security → App Passwords**
-3. Create an App Password for "Mail"
-4. Copy the 16-character password into `.env` as `EMAIL_PASS`
+## License
 
----
-
-## 🌐 Deployment Options
-
-### Vercel (Free, recommended for frontend)
-```bash
-npm install -g vercel
-vercel
-```
-
-### Railway / Render (Full backend deployment)
-- Connect your GitHub repo
-- Set environment variables in the dashboard
-- Deploy!
-
-### VPS (DigitalOcean / Linode)
-```bash
-# Install PM2 for process management
-npm install -g pm2
-pm2 start server.js --name "portfolio"
-pm2 save
-pm2 startup
-```
-
----
-
-## 🎨 Customization
-
-- **Update your info**: Edit the `portfolioData` object in `server.js`
-- **Add projects**: Push new objects to the `projects` array
-- **Change social links**: Update `href` values in `index.html`
-- **Update email**: Change `prajwal@email.com` to your real email in `index.html`
-
----
-
-Built with ❤️ and curiosity by Prajwal Subedi
+Content and images © Prajwal Subedi. Code may be referenced for learning; please don't republish the written content or CV as your own.

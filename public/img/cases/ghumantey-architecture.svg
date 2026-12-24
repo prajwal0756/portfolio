@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-labelledby="gm-title gm-desc">
+  <title id="gm-title">Ghumantey system architecture</title>
+  <desc id="gm-desc">React frontend on Vercel talks to a FastAPI backend on Render, which uses Neon PostgreSQL and a separate AI service reached through a Cloudflare Tunnel.</desc>
+  <defs>
+    <marker id="gm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#0b1f4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .b { stroke: #0b1f4d; stroke-width: 2; }
+      .t { font-family: Inter, Arial, sans-serif; font-size: 15px; fill: #0b1f4d; }
+      .h { font-family: Inter, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0b1f4d; }
+      .s { font-family: Inter, Arial, sans-serif; font-size: 13px; fill: #46506b; }
+      .l { font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .06em; fill: #46506b; text-transform: uppercase; }
+      .a { fill: none; stroke: #0b1f4d; stroke-width: 2; marker-end: url(#gm-arrow); }
+    </style>
+  </defs>
+
+  <rect width="960" height="410" rx="18" fill="#f8f6f0"/>
+
+  <!-- top row -->
+  <rect class="b" x="24" y="36" width="212" height="92" rx="16" fill="#dbe8ff"/>
+  <text class="h" x="130" y="72" text-anchor="middle">React + Vite</text>
+  <text class="t" x="130" y="95" text-anchor="middle">Frontend · Vercel</text>
+  <text class="s" x="130" y="114" text-anchor="middle">chat · destinations · bookings</text>
+
+  <path class="a" d="M238 82 H318"/>
+
+  <rect class="b" x="322" y="36" width="222" height="92" rx="16" fill="#ff7a30"/>
+  <text class="h" x="433" y="72" text-anchor="middle">FastAPI backend</text>
+  <text class="t" x="433" y="95" text-anchor="middle">Render</text>
+  <text class="s" x="433" y="114" text-anchor="middle">auth · destinations · bookings</text>
+
+  <path class="a" d="M546 82 H632"/>
+  <text class="l" x="589" y="72" text-anchor="middle">SQL</text>
+
+  <rect class="b" x="636" y="36" width="300" height="92" rx="16" fill="#fff"/>
+  <text class="h" x="786" y="72" text-anchor="middle">Neon PostgreSQL</text>
+  <text class="t" x="786" y="95" text-anchor="middle">users · destinations · homestays</text>
+  <text class="s" x="786" y="114" text-anchor="middle">embeddings · favorites · search history</text>
+
+  <!-- backend to AI service (via Cloudflare Tunnel) -->
+  <path class="a" d="M433 130 V 232"/>
+  <rect x="244" y="170" width="172" height="28" rx="14" fill="#ffc83d"/>
+  <text class="l" x="330" y="189" text-anchor="middle">Cloudflare Tunnel</text>
+
+  <!-- AI service returns ranked results to the backend -->
+  <path class="a" d="M505 232 V 134" stroke-dasharray="6 6"/>
+  <text class="l" x="518" y="180">ranked results</text>
+  <text class="s" x="518" y="199">returned to the backend</text>
+
+  <!-- AI service -->
+  <rect class="b" x="292" y="236" width="290" height="142" rx="16" fill="#2148c0"/>
+  <text class="h" x="437" y="272" text-anchor="middle" style="fill:#ffffff">AI service · FastAPI</text>
+  <text class="t" x="437" y="299" text-anchor="middle" style="fill:#dbe8ff">Intent detection (7 intents)</text>
+  <text class="t" x="437" y="324" text-anchor="middle" style="fill:#dbe8ff">all-MiniLM-L6-v2 embeddings</text>
+  <text class="t" x="437" y="349" text-anchor="middle" style="fill:#dbe8ff">Recommendation &amp; ranking</text>
+
+  <path class="a" d="M290 336 H 250"/>
+
+  <!-- Ollama -->
+  <rect class="b" x="24" y="262" width="224" height="96" rx="16" fill="#ffd9c2"/>
+  <text class="h" x="136" y="296" text-anchor="middle">Ollama · qwen2.5:3b</text>
+  <text class="t" x="136" y="319" text-anchor="middle">Query understanding</text>
+  <text class="s" x="136" y="340" text-anchor="middle">regex + semantic fallbacks</text>
+
+  <!-- request flow summary -->
+  <rect x="636" y="252" width="300" height="110" rx="16" fill="#ffffff" stroke="#0b1f4d" stroke-width="2" stroke-dasharray="6 6"/>
+  <text class="l" x="660" y="284">A request, end to end</text>
+  <text class="t" x="660" y="310" style="font-size:13px">Chat question → backend → AI service</text>
+  <text class="t" x="660" y="332" style="font-size:13px">→ ranked results sent back to the app</text>
+</svg>

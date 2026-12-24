@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="dm-title dm-desc">
+  <title id="dm-title">DocuMind pipeline</title>
+  <desc id="dm-desc">A document is routed to PyMuPDF for digital PDFs or EasyOCR for scans and images, analysed with the Gemini API, and returned as a summary, key points and review questions.</desc>
+  <defs>
+    <marker id="dm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#0b1f4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .b { stroke: #0b1f4d; stroke-width: 2; }
+      .t { font-family: Inter, Arial, sans-serif; font-size: 15px; fill: #0b1f4d; }
+      .h { font-family: Inter, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0b1f4d; }
+      .w { fill: #ffffff; }
+      .l { font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .08em; fill: #46506b; text-transform: uppercase; }
+      .a { fill: none; stroke: #0b1f4d; stroke-width: 2; marker-end: url(#dm-arrow); }
+    </style>
+  </defs>
+
+  <rect width="960" height="330" rx="18" fill="#f8f6f0"/>
+
+  <!-- input -->
+  <rect class="b" x="24" y="112" width="172" height="100" rx="16" fill="#ffc83d"/>
+  <text class="h" x="110" y="156" text-anchor="middle">Your document</text>
+  <text class="t" x="110" y="180" text-anchor="middle">PDF · PNG · JPG</text>
+
+  <path class="a" d="M198 162 H226"/>
+
+  <!-- extractors -->
+  <rect class="b" x="236" y="34" width="206" height="86" rx="16" fill="#dbe8ff"/>
+  <text class="h" x="339" y="70" text-anchor="middle">PyMuPDF</text>
+  <text class="t" x="339" y="94" text-anchor="middle">digital PDFs</text>
+
+  <rect class="b" x="236" y="202" width="206" height="86" rx="16" fill="#ffd9c2"/>
+  <text class="h" x="339" y="238" text-anchor="middle">EasyOCR</text>
+  <text class="t" x="339" y="262" text-anchor="middle">scans &amp; images</text>
+
+  <text class="l" x="339" y="148" text-anchor="middle">route by file type</text>
+
+  <path class="a" d="M442 77 C 462 77, 458 130, 474 142"/>
+  <path class="a" d="M442 245 C 462 245, 458 192, 474 180"/>
+
+  <!-- Gemini -->
+  <rect class="b" x="478" y="100" width="196" height="122" rx="16" fill="#2148c0"/>
+  <text class="h w" x="576" y="148" text-anchor="middle">Gemini API</text>
+  <text class="t w" x="576" y="173" text-anchor="middle" style="fill:#dbe8ff">summarise · extract</text>
+  <text class="t" x="576" y="196" text-anchor="middle" style="fill:#dbe8ff">generate questions</text>
+
+  <path class="a" d="M676 161 H708"/>
+
+  <!-- outputs -->
+  <rect class="b" x="716" y="88" width="220" height="146" rx="16" fill="#ffffff"/>
+  <text class="h" x="826" y="126" text-anchor="middle">Study material</text>
+  <rect x="742" y="142" width="168" height="24" rx="12" fill="#ffc83d"/>
+  <text class="t" x="826" y="159" text-anchor="middle" style="font-weight:600">Concise summary</text>
+  <rect x="742" y="172" width="168" height="24" rx="12" fill="#ffd9c2"/>
+  <text class="t" x="826" y="189" text-anchor="middle" style="font-weight:600">Topic-wise key points</text>
+  <rect x="742" y="202" width="168" height="24" rx="12" fill="#dbe8ff"/>
+  <text class="t" x="826" y="219" text-anchor="middle" style="font-weight:600">Review questions</text>
+</svg>
