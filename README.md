@@ -65,7 +65,8 @@ Open `public/js/config/portfolioData.js`. It exports one plain object:
 
 - `profile`: name, email, location, degree, college, year, status, resume path
 - `social`: GitHub, LinkedIn, Medium, Substack, Instagram, YouTube URLs
-- `skills`: four skill groups (`icon`: `chart | spark | code | pen`)
+- `skillTiles`: home-page tile grid. Each tile has `name` plus either `icon` (local SVG in `public/img/skills/`) or `glyph` (`database | eda | statistics | regression | classification | features | pca | evaluation | network | writing | video | story`) with `tone` (`data | ml | creative`)
+- `skills`: four grouped skill summaries (`icon`: `chart | spark | code | pen`), used by the API
 - `projects`: ordered list shown as uniform cards. Each project has `title`, `subtitle`, `category`, `description`, `stack`, `art` (0 to 5), `github`, `demo` (or `null`), optional `article`, `metrics` (`[value, label]`, shown on the case-study page), `figures` (`{ after, src, alt, caption }`) and `study` (sections keyed by heading; blank lines separate paragraphs, lines starting with `- ` become bullets)
 - `exploring`: `{ title, status, text, link?, linkText? }` cards under "Currently exploring"
 - `articles`: `{ category, title, description, date, readingTime, platform, url }`

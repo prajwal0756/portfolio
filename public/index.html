@@ -123,16 +123,14 @@
             <div class="hero-copy">
                 <p class="status">Open to internship opportunities</p>
                 <h1 id="hero-title">Hi, I’m Prajwal Subedi.</h1>
-                <p class="lead">I explore data. Build intelligent products. Share knowledge.</p>
+                <p class="lead hero-typed"
+                    aria-label="I am into Data Science, Machine Learning, AI Applications and Content Creation.">
+                    I am into <span class="typing-text" id="typedRole" aria-hidden="true">Data Science</span><span
+                        class="typing-cursor" aria-hidden="true"></span>
+                </p>
                 <p class="hero-text">Final-year Computer Engineering student at IOE Purwanchal Campus, Dharan, focused
                     on Data Science, Machine Learning and AI. I turn complex ideas into practical, working products
                     and explain what I learn along the way.</p>
-                <ul class="tags">
-                    <li>Data Science</li>
-                    <li>Machine Learning</li>
-                    <li>AI Applications</li>
-                    <li>Content Creation</li>
-                </ul>
                 <p class="row hero-actions">
                     <a class="btn solid" href="#projects">Explore my work</a>
                     <a class="btn" href="/Prajwal_Subedi_CV.pdf" target="_blank" rel="noopener noreferrer">View CV
@@ -202,10 +200,12 @@
                 </div>
             </div>
         </section>
-        <section id="skills" aria-labelledby="skills-title">
+        <section id="skills" class="skills-band" aria-labelledby="skills-title">
             <h2 id="skills-title" class="sec-title">Skills and expertise</h2>
             <p class="sub">The tools and ideas I reach for when turning a question into a working result.</p>
-            <div class="cols" id="skillList"></div>
+            <div class="skill-panel">
+                <ul class="skill-grid" id="skillList" aria-label="Tools and skills"></ul>
+            </div>
         </section>
 
         <section id="projects" aria-labelledby="projects-title">

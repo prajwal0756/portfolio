@@ -29,6 +29,38 @@
     youtube: 'https://www.youtube.com/@Inflectaa'
   },
 
+  // Skill tiles shown in the purple skills band. `icon` is a local SVG;
+  // `glyph` picks an inline icon from SKILL_GLYPHS in main.js (data | ml | creative).
+  skillTiles: [
+    { name: 'Python', icon: '/img/skills/python.svg' },
+    { name: 'Pandas', icon: '/img/skills/pandas.svg' },
+    { name: 'NumPy', icon: '/img/skills/numpy.svg' },
+    { name: 'SQL', glyph: 'database', tone: 'data' },
+    { name: 'Exploratory Data Analysis', glyph: 'eda', tone: 'data' },
+    { name: 'Statistics', glyph: 'statistics', tone: 'data' },
+    { name: 'Matplotlib', icon: '/img/skills/matplotlib.svg' },
+    { name: 'Seaborn', icon: '/img/skills/seaborn.svg' },
+    { name: 'Tableau', icon: '/img/skills/tableau.svg' },
+    { name: 'Scikit-learn', icon: '/img/skills/scikitlearn.svg' },
+    { name: 'Regression', glyph: 'regression', tone: 'ml' },
+    { name: 'Classification', glyph: 'classification', tone: 'ml' },
+    { name: 'Feature Engineering', glyph: 'features', tone: 'ml' },
+    { name: 'PCA', glyph: 'pca', tone: 'ml' },
+    { name: 'Model Evaluation', glyph: 'evaluation', tone: 'ml' },
+    { name: 'Deep Learning (foundations)', glyph: 'network', tone: 'ml' },
+    { name: 'Git', icon: '/img/skills/git.svg' },
+    { name: 'GitHub', icon: '/img/skills/github.svg' },
+    { name: 'SQLite', icon: '/img/skills/sqlite.svg' },
+    { name: 'MySQL', icon: '/img/skills/mysql.svg' },
+    { name: 'Streamlit', icon: '/img/skills/streamlit.svg' },
+    { name: 'FastAPI', icon: '/img/skills/fastapi.svg' },
+    { name: 'Jupyter Notebook', icon: '/img/skills/jupyter.svg' },
+    { name: 'Technical Writing', glyph: 'writing', tone: 'creative' },
+    { name: 'Content Creation', glyph: 'video', tone: 'creative' },
+    { name: 'Storytelling', glyph: 'story', tone: 'creative' },
+    { name: 'DaVinci Resolve', icon: '/img/skills/davinci-resolve.svg' }
+  ],
+
   // icon: chart | spark | code | pen
   skills: [
     {

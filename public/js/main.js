@@ -20,13 +20,25 @@
   const external = (url, label, cls = 'btn') => (isUrl(url) && /^https?:/i.test(url))
     ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${arrow()}</a>`
     : '';
+  const prefersReducedMotion = Boolean(window.matchMedia
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------- Icons & cover art (decorative) ---------- */
-  const ICONS = {
-    chart: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg>',
-    spark: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9L11 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>',
-    code: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>',
-    pen: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>'
+
+  /* Line glyphs for skills that do not have a brand logo. */
+  const SKILL_GLYPHS = {
+    database: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/><path d="M5 11.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>',
+    eda: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19V5M3 19h8"/><path d="M6 15l3-4 3 2 3-5"/><circle cx="17" cy="16" r="3.2"/><path d="M19.4 18.4L22 21"/></svg>',
+    statistics: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19h18"/><path d="M5 19c2.4 0 3.4-12 7-12s4.6 12 7 12"/><path d="M12 5v14" stroke-dasharray="2 3"/></svg>',
+    regression: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16"/><circle cx="8" cy="15" r="1.3"/><circle cx="11" cy="12" r="1.3"/><circle cx="14" cy="13" r="1.3"/><circle cx="17" cy="8" r="1.3"/><path d="M5.5 17l13-10"/></svg>',
+    classification: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="7" r="1.8"/><circle cx="11.6" cy="5.6" r="1.8"/><circle cx="6.6" cy="11.2" r="1.8"/><circle cx="16.4" cy="15" r="1.8"/><circle cx="19.4" cy="12" r="1.8"/><circle cx="14.6" cy="18.6" r="1.8"/></svg>',
+    features: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h7M15 17h5"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13" cy="17" r="2"/></svg>',
+    pca: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16"/><path d="M7 17l10-11"/><circle cx="9" cy="12" r="1.1"/><circle cx="12" cy="15" r="1.1"/><circle cx="15" cy="8.5" r="1.1"/><circle cx="17" cy="6.5" r="1.1"/><path d="M8 8l3.5 3.6" stroke-dasharray="2 3"/></svg>',
+    evaluation: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 16a8 8 0 1 1 14 0"/><path d="M12 14l4-4"/><circle cx="12" cy="15" r="1.4"/><path d="M5 19h14"/></svg>',
+    network: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="4.5" cy="5.5" r="1.4"/><circle cx="4.5" cy="12" r="1.4"/><circle cx="4.5" cy="18.5" r="1.4"/><circle cx="12" cy="8.5" r="1.4"/><circle cx="12" cy="15.5" r="1.4"/><circle cx="19.5" cy="12" r="1.4"/><path d="M5.9 6.2l4.7 1.7M5.9 12h4.7M5.9 17.8l4.7-1.7M13.4 9.3l4.7 2M13.4 14.7l4.7-2"/></svg>',
+    writing: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v5"/><path d="M6 3v18h8"/><path d="M14 3v4h4"/><path d="M9 10h5M9 14h4"/><path d="M20.5 13.5l-5 5-.3 2 2-.3 5-5-1.7-1.7z"/></svg>',
+    video: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 11l6-3v8l-6-3z"/><path d="M8 4.5l2 2.5"/></svg>',
+    story: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v10.5H11l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>'
   };
 
   const ART = [
@@ -52,15 +64,61 @@
     return `<div class="art${extra ? ' ' + extra : ''}" data-art="${art.n}" aria-hidden="true">${art.svg}</div>`;
   };
 
+  /* ---------- Hero typewriter ---------- */
+  const typedRole = $('#typedRole');
+  if (typedRole && !prefersReducedMotion) {
+    const roles = ['Data Science', 'Machine Learning', 'AI Applications', 'Content Creation'];
+    const TYPE_MS = 70;
+    const DELETE_MS = 38;
+    const HOLD_MS = 1700;
+    const GAP_MS = 380;
+    let roleIndex = 0;
+    let charIndex = roles[0].length;
+    let deleting = false;
+
+    const tick = () => {
+      const word = roles[roleIndex];
+      if (!deleting) {
+        charIndex += 1;
+        typedRole.textContent = word.slice(0, charIndex);
+        if (charIndex >= word.length) {
+          deleting = true;
+          window.setTimeout(tick, HOLD_MS);
+        } else {
+          window.setTimeout(tick, TYPE_MS);
+        }
+        return;
+      }
+      charIndex -= 1;
+      typedRole.textContent = word.slice(0, Math.max(charIndex, 0));
+      if (charIndex <= 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        window.setTimeout(tick, GAP_MS);
+      } else {
+        window.setTimeout(tick, DELETE_MS);
+      }
+    };
+    typedRole.textContent = roles[0];
+    window.setTimeout(() => { deleting = true; tick(); }, 1900);
+  }
+
   /* ---------- Skills ---------- */
   const skillList = $('#skillList');
-  if (skillList && Array.isArray(D.skills)) {
-    skillList.innerHTML = D.skills.map(skill => `
-      <div class="skill-card">
-        <span class="skill-icon" aria-hidden="true">${ICONS[skill.icon] || ICONS.spark}</span>
-        <h3>${esc(skill.title)}</h3>
-        <ul class="tags">${splitList(skill.items).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
-      </div>`).join('');
+  if (skillList && Array.isArray(D.skillTiles) && D.skillTiles.length) {
+    const tones = ['data', 'ml', 'creative'];
+    skillList.innerHTML = D.skillTiles.map(skill => {
+      const glyph = skill.glyph && SKILL_GLYPHS[skill.glyph];
+      const chipClass = glyph ? `skill-chip is-glyph tone-${tones.includes(skill.tone) ? skill.tone : 'data'}` : 'skill-chip';
+      const media = glyph
+        ? glyph
+        : `<img src="${esc(skill.icon)}" alt="" width="36" height="36" loading="lazy" decoding="async">`;
+      return `
+      <li class="skill-tile">
+        <span class="${chipClass}" aria-hidden="true">${media}</span>
+        <span class="skill-name">${esc(skill.name)}</span>
+      </li>`;
+    }).join('');
   }
 
   /* ---------- Projects ---------- */
@@ -221,8 +279,6 @@
   /* ---------- Scroll reveal & section spy (home) ---------- */
   const isHome = Boolean($('#hero'));
   const homeSections = $$('main > section[id]');
-  const prefersReducedMotion = window.matchMedia
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (isHome && homeSections.length && 'IntersectionObserver' in window) {
     const sectionLinks = $$('#nav a[href^="/#"]');
     const setActive = id => {
