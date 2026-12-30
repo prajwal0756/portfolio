@@ -428,8 +428,9 @@ The random forest beats the baseline clearly but explains only 37% of price vari
     { date: '2024 to 2025', title: 'Started learning data science', text: 'Python, statistics, Pandas and SQL: learning to explore data and ask better questions of it.' },
     { date: '2026', title: 'Machine learning projects', text: 'Telco churn, house-price prediction and a movie recommender, taken from raw, messy data to working applications.' },
     { date: '2026', title: 'DocuMind', text: 'Built and deployed an AI document assistant that turns PDFs and scans into summaries, key points and review questions.' },
+    { date: '2026', title: 'Ghumantey', text: 'Built Ghumantey, an AI travel recommender for Nepal that turns natural-language trip requests into ranked destinations. Shipped as my minor project.' },
     { date: '2026', title: 'Writing & Inflectaa', text: 'Published my first Medium walkthrough and started sharing AI and data-science explainers through Inflectaa.' },
     { date: '2026 to Present', title: 'Deep learning', text: 'Currently going deeper into neural networks and deep learning, studying how modern models are built and trained and applying the ideas to new experiments.' },
-    { date: '2026 to Present', title: 'Final year: research & major project', text: 'Final-year research and major project underway, alongside my minor project Ghumantey, an AI travel recommender for Nepal, already shipped.' }
+    { date: '2026 to Present', title: 'Final year: research & major project', text: 'Final-year research and major project underway, building on the machine learning and AI work from earlier steps.' }
   ]
 });

@@ -223,6 +223,39 @@
           ${isLast ? '' : '<span class="j-arrow" aria-hidden="true"></span>'}
         </li>`;
       }).join('');
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        timeline.classList.add('journey-anim');
+        const stepEls = $$('.j-step', timeline);
+        const stepObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              stepObserver.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+        stepEls.forEach(el => stepObserver.observe(el));
+
+        const updateRail = () => {
+          const rect = timeline.getBoundingClientRect();
+          const railHeight = Math.max(rect.height - 20, 1);
+          const passed = window.innerHeight * 0.6 - rect.top - 10;
+          const progress = Math.min(Math.max(passed / railHeight, 0), 1);
+          timeline.style.setProperty('--journey-progress', progress.toFixed(4));
+        };
+        let railFrame = 0;
+        const queueRail = () => {
+          if (railFrame) return;
+          railFrame = window.requestAnimationFrame(() => {
+            railFrame = 0;
+            updateRail();
+          });
+        };
+        window.addEventListener('scroll', queueRail, { passive: true });
+        window.addEventListener('resize', queueRail);
+        updateRail();
+      }
     } else {
       timeline.remove();
       $('#journey')?.remove();

@@ -1444,9 +1444,68 @@ section.inflectaa {
     opacity: .95;
 }
 
+/* Scroll-driven rail + alternating step reveals (enabled by main.js). */
+.journey.journey-anim::before {
+    background: rgba(255, 255, 255, .16);
+    opacity: 1;
+}
+
+.journey.journey-anim::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 4px;
+    height: calc((100% - 20px) * var(--journey-progress, 0));
+    margin-left: -2px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, var(--yellow), var(--orange) 55%, #ffb38a);
+    box-shadow: 0 0 14px rgba(255, 200, 61, .35);
+    pointer-events: none;
+}
+
 .j-step {
     position: relative;
     width: calc(50% - 3.25rem);
+}
+
+.journey.journey-anim .j-step {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition: opacity .55s ease, transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+.journey.journey-anim .j-step:nth-child(odd) {
+    transform: translate3d(-28px, 26px, 0);
+}
+
+.journey.journey-anim .j-step:nth-child(even) {
+    transform: translate3d(28px, 26px, 0);
+}
+
+.journey.journey-anim .j-step.in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.journey.journey-anim .j-node {
+    opacity: 0;
+    scale: .45;
+    transition: scale .55s cubic-bezier(.34, 1.56, .64, 1) .08s, opacity .3s ease .08s;
+}
+
+.journey.journey-anim .j-step.in .j-node {
+    opacity: 1;
+    scale: 1;
+}
+
+.journey.journey-anim .j-step::after {
+    opacity: 0;
+    transition: opacity .45s ease .25s;
+}
+
+.journey.journey-anim .j-step.in::after {
+    opacity: 1;
 }
 
 .j-step:nth-child(odd) {
@@ -1531,6 +1590,29 @@ section.inflectaa {
 .j-step:last-child .j-node {
     background: var(--yellow);
     box-shadow: 0 0 0 5px rgba(255, 200, 61, .25), 0 0 0 12px rgba(255, 200, 61, .1);
+}
+
+.j-step:last-child .j-node::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 200, 61, .75);
+    pointer-events: none;
+    animation: j-pulse 2.4s ease-out infinite;
+}
+
+@keyframes j-pulse {
+    0% {
+        transform: scale(1);
+        opacity: .85;
+    }
+
+    70%,
+    100% {
+        transform: scale(1.65);
+        opacity: 0;
+    }
 }
 
 /* dashed connector from each card to its node */
@@ -2329,7 +2411,8 @@ section.inflectaa {
         margin-top: 2.25rem;
     }
 
-    .journey::before {
+    .journey::before,
+    .journey.journey-anim::after {
         left: 22px;
         margin-left: 0;
         transform: translateX(-50%);
@@ -2339,6 +2422,16 @@ section.inflectaa {
         width: 100%;
         align-self: stretch;
         padding-left: 3.9rem;
+    }
+
+    .journey.journey-anim .j-step,
+    .journey.journey-anim .j-step:nth-child(odd),
+    .journey.journey-anim .j-step:nth-child(even) {
+        transform: translate3d(0, 20px, 0);
+    }
+
+    .journey.journey-anim .j-step.in {
+        transform: translate3d(0, 0, 0);
     }
 
     .j-step:nth-child(odd) .j-node,
@@ -2587,6 +2680,11 @@ section.inflectaa {
         animation: none;
     }
 
+    .j-step:last-child .j-node::after {
+        animation: none;
+        opacity: 0;
+    }
+
     .sec-title::after {
         width: clamp(2.5rem, 8vw, 5rem);
     }
@@ -2612,6 +2710,22 @@ section.inflectaa {
     .reveal {
         opacity: 1 !important;
         transform: none !important;
+    }
+
+    .journey.journey-anim .j-step,
+    .journey.journey-anim .j-node,
+    .journey.journey-anim .j-step::after {
+        opacity: 1 !important;
+        transform: none !important;
+        scale: 1 !important;
+    }
+
+    .journey.journey-anim::before {
+        background: linear-gradient(180deg, var(--yellow), var(--orange) 55%, #ffb38a);
+    }
+
+    .journey.journey-anim::after {
+        display: none;
     }
 
     main > section,
