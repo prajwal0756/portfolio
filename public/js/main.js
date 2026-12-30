@@ -43,9 +43,13 @@
     // 5: mountains & route (Ghumantey)
     '<path d="M28 164l86-108 82 108"/><path d="M140 164l72-84 72 84"/><path d="M84 100l30 16 24-22"/><path d="M52 180c32-4 44-26 70-28s34-16 62-20" stroke-dasharray="3 12"/><path d="M222 34c11 0 20 9 20 20 0 15-20 32-20 32s-20-17-20-32c0-11 9-20 20-20z"/><circle cx="222" cy="54" r="6"/><circle cx="300" cy="52" r="16"/>'
   ];
-  const artBlock = (index, extra = '') => {
+  const artFor = index => {
     const n = Number.isInteger(index) ? Math.min(Math.max(index, 0), ART.length - 1) : 0;
-    return `<div class="art${extra ? ' ' + extra : ''}" data-art="${n}" aria-hidden="true"><svg viewBox="0 0 360 200" focusable="false">${ART[n]}</svg></div>`;
+    return { n, svg: `<svg viewBox="0 0 360 200" focusable="false">${ART[n]}</svg>` };
+  };
+  const artBlock = (index, extra = '') => {
+    const art = artFor(index);
+    return `<div class="art${extra ? ' ' + extra : ''}" data-art="${art.n}" aria-hidden="true">${art.svg}</div>`;
   };
 
   /* ---------- Skills ---------- */
@@ -65,21 +69,26 @@
   if (projectList && projects.length) {
     projectList.innerHTML = projects.map((p, i) => {
       const stack = splitList(p.stack);
+      const art = artFor(p.art);
+      const href = `/project.html?id=${i + 1}`;
       const actions = [
-        `<a class="btn solid" href="/project.html?id=${i + 1}">View case study ${arrow('→')}</a>`,
-        external(p.demo, 'Live demo'),
-        external(p.github, 'GitHub', 'btn ghost')
+        `<a class="project-action" href="${href}">Case study ${arrow('→')}</a>`,
+        external(p.demo, 'Live demo', 'project-action'),
+        external(p.github, 'GitHub', 'project-action')
       ].filter(Boolean).join('');
       return `
-      <article class="project">
-        ${artBlock(p.art)}
-        <div class="body">
-          <p class="cat">${esc(p.category)}</p>
-          <h3>${esc(p.title)}</h3>
+      <article class="project" data-art="${art.n}">
+        <span class="project-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+        <div class="project-head">
+          <span class="project-icon" aria-hidden="true">${art.svg}</span>
+          <h3 class="project-title"><a href="${href}">${esc(p.title)}<span class="project-go" aria-hidden="true">→</span></a></h3>
+        </div>
+        <div class="project-detail">
+          ${p.category ? `<p class="cat">${esc(p.category)}</p>` : ''}
           ${p.subtitle ? `<p class="subtitle">${esc(p.subtitle)}</p>` : ''}
-          <p class="desc">${esc(p.description)}</p>
+          ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}
           ${stack.length ? `<ul class="tags">${stack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
-          <p class="row">${actions}</p>
+          ${actions ? `<p class="project-actions">${actions}</p>` : ''}
         </div>
       </article>`;
     }).join('');
